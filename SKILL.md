@@ -13,7 +13,7 @@ This skill targets the current stable Memos API, version `26.11.3`. Use the vers
 ## Workflow
 
 1. Set `MEMOS_BASE` to the instance origin, without a trailing slash, and keep the personal access token in `MEMOS_TOKEN` or a mode-`600` file.
-2. Send `Authorization: Bearer $MEMOS_TOKEN`. Check the HTTP status and JSON response; do not treat an empty or malformed response as success.
+2. Send `Authorization: Bearer $MEMOS_TOKEN` and a descriptive `User-Agent: memos-api-skill/1.0`. Check the HTTP status and JSON response; do not treat an empty or malformed response as success. A descriptive User-Agent may help with Cloudflare browser-signature filtering, but it cannot bypass site security rules.
 3. Follow `nextPageToken` until empty. `ListMemos` includes comments; add `parent == null` for top-level memos only.
 4. Use `updateMask` for partial updates. Include required Memo fields (`content`, `visibility`, and `state`) in the request body even when only another field changes.
 5. For Space memos, set `space` to a resource name such as `spaces/team-notes` and `visibility` to `SPACE`. Get available names from `GET /api/spaces`.

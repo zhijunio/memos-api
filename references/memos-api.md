@@ -14,6 +14,10 @@ Use JSON requests at `/api`. Authenticate with a personal access token in `Autho
 | Update | `PATCH /memos/{memo-id}?updateMask=content,visibility` |
 | Delete | `DELETE /memos/{memo-id}` |
 
+### Users
+
+List users with `GET /api/users`. Do not assume `/api/users/me` is a current-user route. In the tested instance, it returned a user lookup error, while `/api/users` returned a valid response.
+
 ### List and search
 
 Follow `nextPageToken` until empty. `ListMemos` includes comments; use CEL filters such as `parent == null`, `content.contains("roadmap")`, or `space == "spaces/team-notes"`.
@@ -21,6 +25,7 @@ Follow `nextPageToken` until empty. `ListMemos` includes comments; use CEL filte
 ```sh
 curl --fail-with-body --silent --show-error --get \
   -H "Authorization: Bearer $MEMOS_TOKEN" \
+  -H "User-Agent: memos-api-skill/1.0" \
   --data-urlencode 'pageSize=20' \
   --data-urlencode 'filter=parent == null && content.contains("roadmap")' \
   "$MEMOS_BASE/api/memos"

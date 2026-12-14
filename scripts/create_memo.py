@@ -113,6 +113,7 @@ def main() -> int:
         headers={
             "Authorization": f"Bearer {token}",
             "Content-Type": "application/json",
+            "User-Agent": "memos-api-skill/1.0",
         },
         method="POST",
     )
